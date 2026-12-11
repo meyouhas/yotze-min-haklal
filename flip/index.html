@@ -16,6 +16,7 @@ select,button{font:inherit;font-size:16px;min-height:44px;border-radius:10px;bor
 select option{color:#000}
 button:focus-visible,select:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
 .top,.bot,.hint{position:relative;z-index:2}
+.pg{background:#fff;overflow:hidden}.pg img{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none;-webkit-user-select:none}
 .stage{overflow:hidden;flex:1;display:grid;place-items:center;padding:10px;min-height:0}
 #wrap{width:min(96vw,calc((100vh - 140px) * 1.416));}
 @media (max-width:760px){#wrap{width:min(94vw,calc((100vh - 150px) * 0.708))}}
@@ -28,35 +29,47 @@ button:focus-visible,select:focus-visible{outline:3px solid #f2c14e;outline-offs
 .hint{font-size:.85rem;opacity:.75;text-align:center;padding:0 10px 6px}
 </style></head><body>
 <div id="load">טוען את הספר…</div>
-<div class="top"><b>יוצא מן הכלל</b><label for="jump" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">קפיצה לפרק</label><div class="jumps" id="jumps"></div><select id="jump"><option value="">קפיצה לפרק…</option><option value="1">שער</option><option value="3">הקדמה</option><option value="5">פרק א': 8 Ever, 9 Never</option><option value="13">פרק ב': שני נמוך</option><option value="25">פרק ג': שלישי גבוה</option><option value="35">פרק ד': תמונה מכסים בתמונה</option><option value="45">פרק ה': חיתוך והשלכה</option><option value="51">פרק ו': חיתוך ביד הקצרה</option><option value="57">פרק ז': לא חותכים לקיחה של השותף</option><option value="61">פרק ח': תרגילים</option><option value="77">פרק ט': תשובות</option></select></div>
+<div class="top"><b>יוצא מן הכלל</b><label for="jump" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">קפיצה לפרק</label><div class="jumps" id="jumps"></div><button type="button" id="fs" hidden aria-label="מסך מלא">⛶ מסך מלא</button><select id="jump"><option value="">קפיצה לפרק…</option><option value="1">שער</option><option value="3">הקדמה</option><option value="5">פרק א': 8 Ever, 9 Never</option><option value="13">פרק ב': שני נמוך</option><option value="25">פרק ג': שלישי גבוה</option><option value="35">פרק ד': תמונה מכסים בתמונה</option><option value="45">פרק ה': חיתוך והשלכה</option><option value="51">פרק ו': חיתוך ביד הקצרה</option><option value="57">פרק ז': לא חותכים לקיחה של השותף</option><option value="61">פרק ח': תרגילים</option><option value="77">פרק ט': תשובות</option></select></div>
 <div class="stage"><div id="wrap"><div id="book"></div></div></div>
 <div class="hint">החליקו או גררו את העמוד ימינה כדי לדפדף קדימה</div>
 <div class="bot"><button type="button" id="prev">→ הקודם</button><span id="cnt"></span><button type="button" id="next">הבא ←</button></div>
 <script src="lib/page-flip.js"></script>
 <script>
 {
-  const pages=["p/back.jpg", "p/pg-91.jpg", "p/pg-90.jpg", "p/pg-89.jpg", "p/pg-88.jpg", "p/pg-87.jpg", "p/pg-86.jpg", "p/pg-85.jpg", "p/pg-84.jpg", "p/pg-83.jpg", "p/pg-82.jpg", "p/pg-81.jpg", "p/pg-80.jpg", "p/pg-79.jpg", "p/pg-78.jpg", "p/pg-77.jpg", "p/pg-76.jpg", "p/pg-75.jpg", "p/pg-74.jpg", "p/pg-73.jpg", "p/pg-72.jpg", "p/pg-71.jpg", "p/pg-70.jpg", "p/pg-69.jpg", "p/pg-68.jpg", "p/pg-67.jpg", "p/pg-66.jpg", "p/pg-65.jpg", "p/pg-64.jpg", "p/pg-63.jpg", "p/pg-62.jpg", "p/pg-61.jpg", "p/pg-60.jpg", "p/pg-59.jpg", "p/pg-58.jpg", "p/pg-57.jpg", "p/pg-56.jpg", "p/pg-55.jpg", "p/pg-54.jpg", "p/pg-53.jpg", "p/pg-52.jpg", "p/pg-51.jpg", "p/pg-50.jpg", "p/pg-49.jpg", "p/pg-48.jpg", "p/pg-47.jpg", "p/pg-46.jpg", "p/pg-45.jpg", "p/pg-44.jpg", "p/pg-43.jpg", "p/pg-42.jpg", "p/pg-41.jpg", "p/pg-40.jpg", "p/pg-39.jpg", "p/pg-38.jpg", "p/pg-37.jpg", "p/pg-36.jpg", "p/pg-35.jpg", "p/pg-34.jpg", "p/pg-33.jpg", "p/pg-32.jpg", "p/pg-31.jpg", "p/pg-30.jpg", "p/pg-29.jpg", "p/pg-28.jpg", "p/pg-27.jpg", "p/pg-26.jpg", "p/pg-25.jpg", "p/pg-24.jpg", "p/pg-23.jpg", "p/pg-22.jpg", "p/pg-21.jpg", "p/pg-20.jpg", "p/pg-19.jpg", "p/pg-18.jpg", "p/pg-17.jpg", "p/pg-16.jpg", "p/pg-15.jpg", "p/pg-14.jpg", "p/pg-13.jpg", "p/pg-12.jpg", "p/pg-11.jpg", "p/pg-10.jpg", "p/pg-09.jpg", "p/pg-08.jpg", "p/pg-07.jpg", "p/pg-06.jpg", "p/pg-05.jpg", "p/pg-04.jpg", "p/pg-03.jpg", "p/pg-02.jpg", "p/pg-01.jpg", "p/inside.jpg", "p/cover.jpg"];
+  const pages=["p2/back.webp", "p2/pg-91.webp", "p2/pg-90.webp", "p2/pg-89.webp", "p2/pg-88.webp", "p2/pg-87.webp", "p2/pg-86.webp", "p2/pg-85.webp", "p2/pg-84.webp", "p2/pg-83.webp", "p2/pg-82.webp", "p2/pg-81.webp", "p2/pg-80.webp", "p2/pg-79.webp", "p2/pg-78.webp", "p2/pg-77.webp", "p2/pg-76.webp", "p2/pg-75.webp", "p2/pg-74.webp", "p2/pg-73.webp", "p2/pg-72.webp", "p2/pg-71.webp", "p2/pg-70.webp", "p2/pg-69.webp", "p2/pg-68.webp", "p2/pg-67.webp", "p2/pg-66.webp", "p2/pg-65.webp", "p2/pg-64.webp", "p2/pg-63.webp", "p2/pg-62.webp", "p2/pg-61.webp", "p2/pg-60.webp", "p2/pg-59.webp", "p2/pg-58.webp", "p2/pg-57.webp", "p2/pg-56.webp", "p2/pg-55.webp", "p2/pg-54.webp", "p2/pg-53.webp", "p2/pg-52.webp", "p2/pg-51.webp", "p2/pg-50.webp", "p2/pg-49.webp", "p2/pg-48.webp", "p2/pg-47.webp", "p2/pg-46.webp", "p2/pg-45.webp", "p2/pg-44.webp", "p2/pg-43.webp", "p2/pg-42.webp", "p2/pg-41.webp", "p2/pg-40.webp", "p2/pg-39.webp", "p2/pg-38.webp", "p2/pg-37.webp", "p2/pg-36.webp", "p2/pg-35.webp", "p2/pg-34.webp", "p2/pg-33.webp", "p2/pg-32.webp", "p2/pg-31.webp", "p2/pg-30.webp", "p2/pg-29.webp", "p2/pg-28.webp", "p2/pg-27.webp", "p2/pg-26.webp", "p2/pg-25.webp", "p2/pg-24.webp", "p2/pg-23.webp", "p2/pg-22.webp", "p2/pg-21.webp", "p2/pg-20.webp", "p2/pg-19.webp", "p2/pg-18.webp", "p2/pg-17.webp", "p2/pg-16.webp", "p2/pg-15.webp", "p2/pg-14.webp", "p2/pg-13.webp", "p2/pg-12.webp", "p2/pg-11.webp", "p2/pg-10.webp", "p2/pg-09.webp", "p2/pg-08.webp", "p2/pg-07.webp", "p2/pg-06.webp", "p2/pg-05.webp", "p2/pg-04.webp", "p2/pg-03.webp", "p2/pg-02.webp", "p2/pg-01.webp", "p2/inside.webp", "p2/cover.webp"];
   const N=pages.length; // 94: index 0 = back cover, N-2 = inside cover, N-1 = front cover
   const toBook=i=>(i===0||i>=N-2)?null:N-2-i;
   const toIdx=p=>N-2-p;
   const el=document.getElementById('book');
   const pf=new St.PageFlip(el,{width:450,height:636,size:'stretch',minWidth:260,maxWidth:900,minHeight:370,maxHeight:1272,showCover:true,usePortrait:true,mobileScrollSupport:false,maxShadowOpacity:0.45,startPage:N-1,flippingTime:650,swipeDistance:25});
-  pf.loadFromImages(pages);
+  // HTML mode: each page is a real <img>, drawn by the browser at full screen sharpness
+  // (canvas mode drew pages at 1x and looked soft on phones).
+  el.innerHTML=pages.map((src,i)=>'<div class="pg"'+((i===0||i===N-1)?' data-density="hard"':'')+'><img data-src="'+src+'" alt="" draggable="false" decoding="async"></div>').join('');
+  const imgs=[...el.querySelectorAll('.pg img')];
+  // load only the pages near the one being read, so phones download little at a time
+  const near=i=>{for(let k=i-6;k<=i+6;k++){const im=imgs[k];if(im&&!im.src&&im.dataset.src)im.src=im.dataset.src}};
+  near(N-1);
+  pf.loadFromHTML(el.querySelectorAll('.pg'));
+  window.__near=near;
   window.__pf=pf;
   const cnt=document.getElementById('cnt');
   const jumps=document.getElementById('jumps');
   const visible=i=>{const p=toBook(i);if(!p)return [];if(pf.getOrientation()==='landscape'&&p>1)return [p-1,p];return [p]};
-  const show=i=>{const v=visible(i);cnt.textContent=v.length?('עמוד '+v.join('–')+' מתוך 91'):(i===0?'כריכה אחורית':'כריכה');
+  const show=i=>{const v=visible(i);cnt.textContent=v.length?('עמוד '+v.join('–')+' מתוך 91'):(i===0?'כריכה אחורית':(i===N-2?'כריכה פנימית':'כריכה'));
     const btns=[];
     v.forEach(p=>{if(p>=62&&p<=75){const n=p-61;btns.push(`<button type="button" data-go="${77+n}">לתשובה לתרגיל ${n}</button>`)}
       if(p>=78&&p<=91){const n=p-77;btns.push(`<button type="button" data-go="${61+n}">חזרה לתרגיל ${n}</button>`)}});
     jumps.innerHTML=btns.join('')};
   jumps.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pf.flip(toIdx(parseInt(b.dataset.go)))});
-  pf.on('init',e=>{document.getElementById('load').remove();show(e.data.page)});
-  pf.on('flip',e=>show(e.data));
+  pf.on('init',e=>{document.getElementById('load').remove();near(e.data.page);show(e.data.page)});
+  pf.on('flip',e=>{near(e.data);show(e.data)});
+  pf.on('changeState',()=>near(pf.getCurrentPageIndex()));
   pf.on('changeOrientation',()=>show(pf.getCurrentPageIndex()));
   document.getElementById('next').addEventListener('click',()=>pf.flipPrev());
   document.getElementById('prev').addEventListener('click',()=>pf.flipNext());
+  const fs=document.getElementById('fs'), de=document.documentElement;
+  if(de.requestFullscreen){fs.hidden=false;fs.onclick=()=>{document.fullscreenElement?document.exitFullscreen():de.requestFullscreen().catch(()=>{})};
+    document.addEventListener('fullscreenchange',()=>{fs.textContent=document.fullscreenElement?'✕ יציאה ממסך מלא':'⛶ מסך מלא'})}
   document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')pf.flipPrev();if(e.key==='ArrowRight')pf.flipNext()});
   document.getElementById('jump').addEventListener('change',e=>{const v=parseInt(e.target.value);if(v)pf.flip(toIdx(v));e.target.value=''});
   setTimeout(()=>{const l=document.getElementById('load');if(l)l.remove()},8000);
