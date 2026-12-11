@@ -2,12 +2,17 @@
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>יוצא מן הכלל</title>
 <meta name="description" content="יוצא מן הכלל: ספר ברידג' בעברית על הכללים שלימדו אותנו, ומתי לשבור אותם. קריאה ותרגול באינטרנט, או דפדוף בספר.">
+<meta property="og:type" content="book"><meta property="og:title" content="יוצא מן הכלל | מושיקו מיוחס"><meta property="og:description" content="הכללים שלימדו אותנו בברידג', ומתי לשבור אותם. ספר ברידג' לקריאה ותרגול באינטרנט."><meta property="og:image" content="https://book.bridgeavivim.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://book.bridgeavivim.com/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--felt:#1e5631;--red:#c0161b}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:var(--felt);color:#fff;font:18px/1.6 Assistant,Arial,sans-serif;display:grid;place-items:center;padding:24px}
-main{max-width:720px;width:100%;text-align:center}
+main{max-width:980px;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:44px;align-items:center;text-align:center}
+.cov img{width:100%;height:auto;max-width:360px;display:block;margin:auto;border-radius:6px;box-shadow:0 22px 50px rgba(0,0,0,.5)}
+.txt{min-width:0}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);gap:26px}.cov img{max-width:250px}}
 .suits{font-size:44px;letter-spacing:18px;margin-bottom:8px}.suits .r{color:#ff6b6b}
 h1{font-size:clamp(44px,10vw,72px);line-height:1.05;margin:0 0 10px;font-weight:800}
 p{margin:0 0 8px;color:#e3eee6;font-size:20px}
@@ -19,6 +24,8 @@ a.b span{font-size:16px;color:#444}
 a.b:focus-visible{outline:4px solid #f2c14e;outline-offset:3px}
 footer{margin-top:36px;font-size:14px;color:#b7cdbd}
 </style></head><body><main>
+<div class="cov"><img src="cover.jpg" alt="כריכת הספר יוצא מן הכלל מאת מושיקו מיוחס" width="900" height="1271"></div>
+<div class="txt">
 <div class="suits" aria-hidden="true">♠<span class="r">♥</span><span class="r">♦</span>♣</div>
 <h1>יוצא מן הכלל</h1>
 <p>הכללים שלימדו אותנו בברידג', ומתי לשבור אותם.</p>
@@ -28,5 +35,6 @@ footer{margin-top:36px;font-size:14px;color:#b7cdbd}
 <a class="b" href="read/index.html"><b>קריאה ותרגול</b><span>גוללים, פותרים תרגילים ומקבלים משוב מיד. נוח במיוחד בטלפון.</span></a>
 <a class="b" href="flip/index.html"><b>דפדוף בספר</b><span>הספר כמו על נייר. מחליקים ימינה כדי לדפדף.</span></a>
 </div>
-<footer>מועדון הברידג' אביבים</footer>
+<footer>מושיקו מיוחס · מועדון הברידג' אביבים</footer>
+</div>
 </main></body></html>
