@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>יוצא מן הכלל, ספר לדפדוף</title>
+<meta name="claude:search" content="גרסת דפדוף של ספר ברידג' בעברית, כמו ספר אמיתי על המסך. מדפדפים בגרירת עמוד או בהחלקה באצבע ימינה לעמוד הבא, גם במחשב וגם בטלפון. יש קפיצה לפרקים ומונה עמודים, על רקע ירוק של שולחן ברידג'.">
+<style>
+:root{color-scheme:light dark;--felt:#1e5631;--bg:light-dark(#e9efe9,#0d140f);--ink:light-dark(#1b1d1c,#e9efe9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{background:var(--felt);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 14px;flex-wrap:wrap}
+.top b{font-size:1.1rem;flex:1}
+select,button{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid #ffffff66;background:#ffffff18;color:#fff;padding:0 12px;cursor:pointer}
+select option{color:#000}
+button:focus-visible,select:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+.top,.bot,.hint{position:relative;z-index:2}
+.stage{overflow:hidden;flex:1;display:grid;place-items:center;padding:10px;min-height:0}
+#wrap{width:min(96vw,calc((100vh - 140px) * 1.416));}
+@media (max-width:760px){#wrap{width:min(94vw,calc((100vh - 150px) * 0.708))}}
+#book{margin:auto}
+.bot{display:flex;justify-content:center;align-items:center;gap:14px;padding:8px 10px 12px}
+.bot button{background:var(--felt);border-color:var(--felt);min-width:110px;font-weight:700}
+#cnt{min-width:120px;text-align:center;font-weight:700}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);font-size:1.2rem;z-index:9}
+.jumps{display:flex;gap:8px;flex-wrap:wrap}.jumps:empty{display:none}.jumps button{background:#f2c14e;color:#1b1d1c;border-color:#c99a1e;font-weight:700}
+.hint{font-size:.85rem;opacity:.75;text-align:center;padding:0 10px 6px}
+</style></head><body>
+<div id="load">טוען את הספר…</div>
+<div class="top"><b>יוצא מן הכלל</b><label for="jump" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">קפיצה לפרק</label><div class="jumps" id="jumps"></div><select id="jump"><option value="">קפיצה לפרק…</option><option value="1">שער</option><option value="3">הקדמה</option><option value="5">פרק א': 8 Ever, 9 Never</option><option value="13">פרק ב': שני נמוך</option><option value="25">פרק ג': שלישי גבוה</option><option value="35">פרק ד': תמונה מכסים בתמונה</option><option value="45">פרק ה': חיתוך והשלכה</option><option value="51">פרק ו': חיתוך ביד הקצרה</option><option value="57">פרק ז': לא חותכים לקיחה של השותף</option><option value="61">פרק ח': תרגילים</option><option value="77">פרק ט': תשובות</option></select></div>
+<div class="stage"><div id="wrap"><div id="book"></div></div></div>
+<div class="hint">החליקו או גררו את העמוד ימינה כדי לדפדף קדימה</div>
+<div class="bot"><button type="button" id="prev">→ הקודם</button><span id="cnt"></span><button type="button" id="next">הבא ←</button></div>
+<script src="lib/page-flip.js"></script>
+<script>
+{
+  const pages=["p/back.jpg", "p/pg-91.jpg", "p/pg-90.jpg", "p/pg-89.jpg", "p/pg-88.jpg", "p/pg-87.jpg", "p/pg-86.jpg", "p/pg-85.jpg", "p/pg-84.jpg", "p/pg-83.jpg", "p/pg-82.jpg", "p/pg-81.jpg", "p/pg-80.jpg", "p/pg-79.jpg", "p/pg-78.jpg", "p/pg-77.jpg", "p/pg-76.jpg", "p/pg-75.jpg", "p/pg-74.jpg", "p/pg-73.jpg", "p/pg-72.jpg", "p/pg-71.jpg", "p/pg-70.jpg", "p/pg-69.jpg", "p/pg-68.jpg", "p/pg-67.jpg", "p/pg-66.jpg", "p/pg-65.jpg", "p/pg-64.jpg", "p/pg-63.jpg", "p/pg-62.jpg", "p/pg-61.jpg", "p/pg-60.jpg", "p/pg-59.jpg", "p/pg-58.jpg", "p/pg-57.jpg", "p/pg-56.jpg", "p/pg-55.jpg", "p/pg-54.jpg", "p/pg-53.jpg", "p/pg-52.jpg", "p/pg-51.jpg", "p/pg-50.jpg", "p/pg-49.jpg", "p/pg-48.jpg", "p/pg-47.jpg", "p/pg-46.jpg", "p/pg-45.jpg", "p/pg-44.jpg", "p/pg-43.jpg", "p/pg-42.jpg", "p/pg-41.jpg", "p/pg-40.jpg", "p/pg-39.jpg", "p/pg-38.jpg", "p/pg-37.jpg", "p/pg-36.jpg", "p/pg-35.jpg", "p/pg-34.jpg", "p/pg-33.jpg", "p/pg-32.jpg", "p/pg-31.jpg", "p/pg-30.jpg", "p/pg-29.jpg", "p/pg-28.jpg", "p/pg-27.jpg", "p/pg-26.jpg", "p/pg-25.jpg", "p/pg-24.jpg", "p/pg-23.jpg", "p/pg-22.jpg", "p/pg-21.jpg", "p/pg-20.jpg", "p/pg-19.jpg", "p/pg-18.jpg", "p/pg-17.jpg", "p/pg-16.jpg", "p/pg-15.jpg", "p/pg-14.jpg", "p/pg-13.jpg", "p/pg-12.jpg", "p/pg-11.jpg", "p/pg-10.jpg", "p/pg-09.jpg", "p/pg-08.jpg", "p/pg-07.jpg", "p/pg-06.jpg", "p/pg-05.jpg", "p/pg-04.jpg", "p/pg-03.jpg", "p/pg-02.jpg", "p/pg-01.jpg"];
+  const N=pages.length; // 92, index 0 = back cover, index N-1 = page 1
+  const toBook=i=>i===0?null:N-i;
+  const toIdx=p=>N-p;
+  const el=document.getElementById('book');
+  const pf=new St.PageFlip(el,{width:450,height:636,size:'stretch',minWidth:260,maxWidth:900,minHeight:370,maxHeight:1272,showCover:true,usePortrait:true,mobileScrollSupport:false,maxShadowOpacity:0.45,startPage:N-1,flippingTime:650,swipeDistance:25});
+  pf.loadFromImages(pages);
+  window.__pf=pf;
+  const cnt=document.getElementById('cnt');
+  const jumps=document.getElementById('jumps');
+  const visible=i=>{const p=toBook(i);if(!p)return [];if(pf.getOrientation()==='landscape'&&p>1)return [p-1,p];return [p]};
+  const show=i=>{const v=visible(i);cnt.textContent=v.length?('עמוד '+v.join('–')+' מתוך 91'):'כריכה אחורית';
+    const btns=[];
+    v.forEach(p=>{if(p>=62&&p<=75){const n=p-61;btns.push(`<button type="button" data-go="${77+n}">לתשובה לתרגיל ${n}</button>`)}
+      if(p>=78&&p<=91){const n=p-77;btns.push(`<button type="button" data-go="${61+n}">חזרה לתרגיל ${n}</button>`)}});
+    jumps.innerHTML=btns.join('')};
+  jumps.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pf.flip(toIdx(parseInt(b.dataset.go)))});
+  pf.on('init',e=>{document.getElementById('load').remove();show(e.data.page)});
+  pf.on('flip',e=>show(e.data));
+  pf.on('changeOrientation',()=>show(pf.getCurrentPageIndex()));
+  document.getElementById('next').addEventListener('click',()=>pf.flipPrev());
+  document.getElementById('prev').addEventListener('click',()=>pf.flipNext());
+  document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')pf.flipPrev();if(e.key==='ArrowRight')pf.flipNext()});
+  document.getElementById('jump').addEventListener('change',e=>{const v=parseInt(e.target.value);if(v)pf.flip(toIdx(v));e.target.value=''});
+  setTimeout(()=>{const l=document.getElementById('load');if(l)l.remove()},8000);
+}
+</script></body></html>
